@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Calculators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+            color: #1a202c;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .calculator-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid #e2e8f0;
+            background-color: #f7fafc;
+            color: #4a5568;
+            font-size: 1rem;
+        }
+        .btn-calculate {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            color: white;
+            background-color: #4299e1;
+            transition: background-color 0.2s;
+        }
+        .btn-calculate:hover {
+            background-color: #3182ce;
+        }
+        .result-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            background-color: #e2e8f0;
+            text-align: center;
+            font-weight: 700;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+        }
+        #dca-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .dca-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .dca-row input {
+            flex: 1;
+        }
+        .btn-add-row {
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background-color: #a0aec0;
+            color: white;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+        .btn-add-row:hover {
+            background-color: #718096;
+        }
+    </style>
+</head>
+<body>
+        <div class="calculator-card">
+        <h1 class="text-2xl font-bold text-center mb-6">Debt to Equity Ratio</h1>
+        <div class="input-group">
+            <label for="liabilities" class="input-label">Total Liabilities ($):</label>
+            <input type="number" id="liabilities" class="input-field" placeholder="Enter total liabilities">
+        </div>
+        <div class="input-group">
+            <label for="equity" class="input-label">Total Shareholders' Equity ($):</label>
+            <input type="number" id="equity" class="input-field" placeholder="Enter total shareholders' equity">
+        </div>
+        <button id="calculateBtn-de" class="btn-calculate">Calculate Debt to Equity Ratio</button>
+        <div id="result-de" class="result-display">
+            Ratio: 0.00:1
+        </div>
+    </div>
+        <div class="calculator-card">
+        <h2 class="text-2xl font-bold text-center mb-6">Investment Return Calculator</h2>
+        <div class="input-group">
+            <label for="initial-investment" class="input-label">Initial Investment ($):</label>
+            <input type="number" id="initial-investment" class="input-field" placeholder="Enter initial investment">
+        </div>
+        <div class="input-group">
+            <label for="annual-rate" class="input-label">Annual Rate of Return (%):</label>
+            <input type="number" id="annual-rate" class="input-field" placeholder="Enter annual rate">
+        </div>
+        <div class="input-group">
+            <label for="years" class="input-label">Number of Years:</label>
+            <input type="number" id="years" class="input-field" placeholder="Enter number of years">
+        </div>
+        <button id="calculateBtn-ir" class="btn-calculate">Calculate Return</button>
+        <div id="result-ir" class="result-display">
+            Future Value: $0.00
+        </div>
+    </div>
+        <div class="calculator-card">
+        <h2 class="text-2xl font-bold text-center mb-6">Profit/Loss Calculator</h2>
+        <div class="input-group">
+            <label for="purchase-price" class="input-label">Purchase Price per Unit ($):</label>
+            <input type="number" id="purchase-price" class="input-field" placeholder="Enter purchase price">
+        </div>
+        <div class="input-group">
+            <label for="selling-price" class="input-label">Selling Price per Unit ($):</label>
+            <input type="number" id="selling-price" class="input-field" placeholder="Enter selling price">
+        </div>
+        <div class="input-group">
+            <label for="quantity" class="input-label">Quantity:</label>
+            <input type="number" id="quantity" class="input-field" placeholder="Enter quantity">
+        </div>
+        <button id="calculateBtn-pl" class="btn-calculate">Calculate Profit/Loss</button>
+        <div id="result-pl" class="result-display">
+            Profit/Loss: $0.00
+        </div>
+    </div>
+        <div class="calculator-card">
+        <h2 class="text-2xl font-bold text-center mb-6">Dollar-Cost Averaging Calculator</h2>
+        <div id="dca-inputs">
+            <div class="dca-row">
+                <input type="number" class="investment-amount input-field" placeholder="Investment Amount ($)">
+                <input type="number" class="price-per-unit input-field" placeholder="Price per Unit ($)">
+            </div>
+        </div>
+        <button id="addRowBtn-dca" class="btn-add-row mt-4">Add Another Investment</button>
+        <button id="calculateBtn-dca" class="btn-calculate mt-4">Calculate DCA</button>
+        <div id="result-dca" class="result-display">
+            Average Price: $0.00 | Total Units: 0.00
+        </div>
+    </div>
+        <div class="calculator-card">
+        <h2 class="text-2xl font-bold text-center mb-6">Break-Even Price Calculator</h2>
+        <div class="input-group">
+            <label for="total-investment" class="input-label">Total Investment ($):</label>
+            <input type="number" id="total-investment" class="input-field" placeholder="Total investment">
+        </div>
+        <div class="input-group">
+            <label for="transaction-fees" class="input-label">Total Transaction Fees ($):</label>
+            <input type="number" id="transaction-fees" class="input-field" placeholder="Total transaction fees">
+        </div>
+        <div class="input-group">
+            <label for="break-even-quantity" class="input-label">Total Quantity of Units:</label>
+            <input type="number" id="break-even-quantity" class="input-field" placeholder="Total quantity">
+        </div>
+        <button id="calculateBtn-be" class="btn-calculate">Calculate Break-Even Price</button>
+        <div id="result-be" class="result-display">
+            Break-Even Price: $0.00
+        </div>
+    </div>
+    <script>
+        // Debt to Equity Calculator
+        document.getElementById('calculateBtn-de').addEventListener('click', () => {
+            const liabilities = parseFloat(document.getElementById('liabilities').value);
+            const equity = parseFloat(document.getElementById('equity').value);
+            const resultDisplay = document.getElementById('result-de');
+
+            if (isNaN(liabilities) || isNaN(equity)) {
+                resultDisplay.textContent = 'Please enter valid numbers.';
+                return;
+            }
+            if (equity === 0) {
+                resultDisplay.textContent = 'Ratio: Undefined (Equity is zero)';
+                return;
+            }
+
+            const ratio = liabilities / equity;
+            resultDisplay.textContent = `Ratio: ${ratio.toFixed(2)}:1`;
+        });
+
+        // Investment Return Calculator
+        document.getElementById('calculateBtn-ir').addEventListener('click', () => {
+            const initialInvestment = parseFloat(document.getElementById('initial-investment').value);
+            const annualRate = parseFloat(document.getElementById('annual-rate').value) / 100;
+            const years = parseFloat(document.getElementById('years').value);
+            const resultDisplay = document.getElementById('result-ir');
+
+            if (isNaN(initialInvestment) || isNaN(annualRate) || isNaN(years) || initialInvestment <= 0 || years <= 0) {
+                resultDisplay.textContent = 'Please enter valid positive numbers.';
+                return;
+            }
+
+            const futureValue = initialInvestment * Math.pow((1 + annualRate), years);
+            const totalProfit = futureValue - initialInvestment;
+            resultDisplay.textContent = `Future Value: $${futureValue.toFixed(2)} | Total Profit: $${totalProfit.toFixed(2)}`;
+        });
+
+        // Profit/Loss Calculator
+        document.getElementById('calculateBtn-pl').addEventListener('click', () => {
+            const purchasePrice = parseFloat(document.getElementById('purchase-price').value);
+            const sellingPrice = parseFloat(document.getElementById('selling-price').value);
+            const quantity = parseFloat(document.getElementById('quantity').value);
+            const resultDisplay = document.getElementById('result-pl');
+
+            if (isNaN(purchasePrice) || isNaN(sellingPrice) || isNaN(quantity) || quantity <= 0) {
+                resultDisplay.textContent = 'Please enter valid positive numbers.';
+                return;
+            }
+
+            const profitLoss = (sellingPrice - purchasePrice) * quantity;
+            const type = profitLoss >= 0 ? 'Profit' : 'Loss';
+            resultDisplay.textContent = `${type}: $${profitLoss.toFixed(2)}`;
+            resultDisplay.style.color = profitLoss >= 0 ? '#10b981' : '#ef4444'; // Tailwind's green-500 or red-500
+        });
+
+        // Dollar-Cost Averaging Calculator
+        document.getElementById('addRowBtn-dca').addEventListener('click', () => {
+            const dcaInputs = document.getElementById('dca-inputs');
+            const newRow = document.createElement('div');
+            newRow.className = 'dca-row';
+            newRow.innerHTML = `
+                <input type="number" class="investment-amount input-field" placeholder="Investment Amount ($)">
+                <input type="number" class="price-per-unit input-field" placeholder="Price per Unit ($)">
+            `;
+            dcaInputs.appendChild(newRow);
+        });
+
+        document.getElementById('calculateBtn-dca').addEventListener('click', () => {
+            const investmentAmounts = document.querySelectorAll('.investment-amount');
+            const prices = document.querySelectorAll('.price-per-unit');
+            const resultDisplay = document.getElementById('result-dca');
+
+            let totalInvested = 0;
+            let totalUnits = 0;
+            let hasInvalidInput = false;
+
+            for (let i = 0; i < investmentAmounts.length; i++) {
+                const amount = parseFloat(investmentAmounts[i].value);
+                const price = parseFloat(prices[i].value);
+
+                if (isNaN(amount) || isNaN(price) || amount <= 0 || price <= 0) {
+                    hasInvalidInput = true;
+                    break;
+                }
+
+                totalInvested += amount;
+                totalUnits += amount / price;
+            }
+
+            if (hasInvalidInput) {
+                resultDisplay.textContent = 'Please fill all fields with valid positive numbers.';
+                return;
+            }
+
+            const averagePrice = totalInvested / totalUnits;
+            resultDisplay.textContent = `Average Price: $${averagePrice.toFixed(2)} | Total Units: ${totalUnits.toFixed(2)}`;
+        });
+
+        // Break-Even Price Calculator
+        document.getElementById('calculateBtn-be').addEventListener('click', () => {
+            const totalInvestment = parseFloat(document.getElementById('total-investment').value);
+            const transactionFees = parseFloat(document.getElementById('transaction-fees').value);
+            const quantity = parseFloat(document.getElementById('break-even-quantity').value);
+            const resultDisplay = document.getElementById('result-be');
+
+            if (isNaN(totalInvestment) || isNaN(transactionFees) || isNaN(quantity) || quantity <= 0) {
+                resultDisplay.textContent = 'Please enter valid positive numbers.';
+                return;
+            }
+
+            const breakEvenPrice = (totalInvestment + transactionFees) / quantity;
+            resultDisplay.textContent = `Break-Even Price: $${breakEvenPrice.toFixed(2)}`;
+        });
+    </script>
+</body>
+</html>
